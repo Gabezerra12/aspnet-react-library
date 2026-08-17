@@ -1,2 +1,2 @@
 # aspnet-react-library
-API de biblioteca que roda na memória
+Sistema de biblioteca desenvolvido com ASP.NET Core Web API e React.
