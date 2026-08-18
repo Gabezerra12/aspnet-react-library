@@ -1,0 +1,54 @@
+.livro-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 16px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: box-shadow 0.2s;
+}
+
+    .livro-item:hover {
+        box-shadow: var(--shadow);
+    }
+
+.livro-item__info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.livro-item__autor {
+    color: var(--text);
+    font-size: 14px;
+}
+
+.livro-item__status {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    width: fit-content;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.livro-item__status--disponivel {
+    color: #17803d;
+    background: rgba(34, 163, 90, 0.12);
+}
+
+.livro-item__status--emprestado {
+    color: #a15c00;
+    background: rgba(214, 138, 0, 0.12);
+}
+
+.livro-item__acoes {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}

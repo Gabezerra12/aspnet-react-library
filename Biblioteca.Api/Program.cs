@@ -1,7 +1,11 @@
 using Biblioteca.Api.Interfaces;
 using Biblioteca.Api.Repositories;
 using Biblioteca.Api.Services;
+
 var builder = WebApplication.CreateBuilder(args);
+
+// Repositório como Singleton: é isso que faz o "banco em RAM" ser
+// compartilhado entre todas as requisições enquanto a API estiver rodando.
 builder.Services.AddSingleton<
     ILivroRepository,
     LivroRepository>();
@@ -15,12 +19,16 @@ builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("React",
         policy =>
         {
-            policy.AllowAnyOrigin()
+            // Restrito à origem do Vite em desenvolvimento.
+            // Evite AllowAnyOrigin() mesmo em projetos de estudo —
+            // é um hábito melhor levar para produção.
+            policy.WithOrigins("http://localhost:5173")
                   .AllowAnyMethod()
                   .AllowAnyHeader();
         });
@@ -37,9 +45,9 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-app.UseAuthorization();
-
 app.UseCors("React");
+
+app.UseAuthorization();
 
 app.MapControllers();
 

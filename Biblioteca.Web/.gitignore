@@ -1,3 +1,5 @@
+# ===== Front-end (Vite / Node) =====
+
 # Logs
 logs
 *.log
@@ -22,3 +24,24 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# ===== Back-end (.NET / ASP.NET Core) =====
+
+bin/
+obj/
+out/
+
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+.vs/
+
+# Arquivos de configuração local que não devem ir pro repositório
+appsettings.Development.json
+appsettings.*.local.json
+secrets.json
+
+*.pdb
+*.cache

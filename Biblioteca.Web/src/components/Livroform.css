@@ -1,0 +1,29 @@
+.livro-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 32px;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+    .livro-form input {
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        font: inherit;
+        background: var(--bg);
+        color: var(--text-h);
+    }
+
+        .livro-form input:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 1px;
+        }
+
+.livro-form__acoes {
+    display: flex;
+    gap: 8px;
+}

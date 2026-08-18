@@ -41,9 +41,28 @@ public class LivroController : ControllerBase
     public IActionResult Adicionar(
         [FromBody] CriarLivroRequest request)
     {
+        // Com [ApiController], se o request não passar nas validações
+        // de CriarLivroRequest (Required/MaxLength), o ASP.NET já
+        // devolve 400 automaticamente antes de chegar aqui.
         _service.AdicionarLivro(
             request.Titulo,
             request.Autor);
+
+        return Ok();
+    }
+
+    [HttpPut("{id}")]
+    public IActionResult Atualizar(
+        int id,
+        [FromBody] AtualizarLivroRequest request)
+    {
+        bool sucesso =
+            _service.AtualizarLivro(id, request.Titulo, request.Autor);
+
+        if (!sucesso)
+        {
+            return NotFound("Livro não encontrado.");
+        }
 
         return Ok();
     }

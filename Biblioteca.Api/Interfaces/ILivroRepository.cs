@@ -10,6 +10,8 @@ public interface ILivroRepository
 
     void Adicionar(Livro livro);
 
+    bool Atualizar(int id, string titulo, string autor);
+
     bool Remover(int id);
 
     int GerarProximoId();

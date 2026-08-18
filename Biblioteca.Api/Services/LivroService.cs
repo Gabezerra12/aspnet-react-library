@@ -20,8 +20,8 @@ public class LivroService
         Livro livro = new()
         {
             Id = _repository.GerarProximoId(),
-            Titulo = titulo,
-            Autor = autor,
+            Titulo = titulo.Trim(),
+            Autor = autor.Trim(),
             Disponivel = true
         };
 
@@ -36,6 +36,14 @@ public class LivroService
     public Livro? BuscarPorId(int id)
     {
         return _repository.BuscarPorId(id);
+    }
+
+    public bool AtualizarLivro(
+        int id,
+        string titulo,
+        string autor)
+    {
+        return _repository.Atualizar(id, titulo.Trim(), autor.Trim());
     }
 
     public bool Remover(int id)
