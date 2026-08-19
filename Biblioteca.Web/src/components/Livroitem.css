@@ -1,54 +1,111 @@
 .livro-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    flex-wrap: wrap;
-    padding: 16px 20px;
-    background: var(--surface);
+    background: var(--bg);
     border: 1px solid var(--border);
-    border-radius: 10px;
-    transition: box-shadow 0.2s;
-}
-
-    .livro-item:hover {
-        box-shadow: var(--shadow);
-    }
-
-.livro-item__info {
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+    transition: 0.2s ease;
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    min-width: 0;
+    justify-content: space-between;
+    gap: 18px;
 }
 
-.livro-item__autor {
+.livro-item:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-border);
+}
+
+.livro-item__topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.livro-item h3 {
+    margin: 0;
+    color: var(--text-h);
+    font-size: 20px;
+    line-height: 1.2;
+}
+
+.livro-item__autor,
+.livro-item__id {
+    margin-top: 10px;
     color: var(--text);
-    font-size: 14px;
+    font-size: 15px;
 }
 
-.livro-item__status {
-    font-size: 12px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-    width: fit-content;
-    padding: 2px 8px;
+.livro-status {
+    padding: 5px 10px;
     border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
 }
 
-.livro-item__status--disponivel {
-    color: #17803d;
-    background: rgba(34, 163, 90, 0.12);
+.livro-status--disponivel {
+    background: rgba(22, 163, 74, 0.12);
+    color: #16a34a;
 }
 
-.livro-item__status--emprestado {
-    color: #a15c00;
-    background: rgba(214, 138, 0, 0.12);
+.livro-status--emprestado {
+    background: rgba(245, 158, 11, 0.15);
+    color: #d97706;
 }
 
 .livro-item__acoes {
     display: flex;
     gap: 8px;
-    flex-shrink: 0;
+    flex-wrap: wrap;
+}
+
+.btn {
+    border: none;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+}
+
+.btn-emprestar {
+    background: #f59e0b;
+    color: white;
+}
+
+.btn-devolver {
+    background: #16a34a;
+    color: white;
+}
+
+.btn-editar {
+    background: #2563eb;
+    color: white;
+}
+
+.btn-excluir {
+    background: #dc2626;
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .livro-item__topo {
+        flex-direction: column;
+    }
+
+    .livro-item__acoes {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
 }

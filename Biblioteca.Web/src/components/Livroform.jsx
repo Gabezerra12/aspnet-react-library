@@ -1,50 +1,71 @@
 import "./LivroForm.css";
 
 function LivroForm({
-  titulo,
-  autor,
-  emEdicao,
-  onTituloChange,
-  onAutorChange,
-  onSalvar,
-  onCancelar
+    titulo,
+    autor,
+    emEdicao,
+    onTituloChange,
+    onAutorChange,
+    onSalvar,
+    onCancelar
 }) {
-  function aoEnviar(e) {
-    e.preventDefault();
-    onSalvar();
-  }
+    function aoEnviar(event) {
+        event.preventDefault();
+        onSalvar();
+    }
 
-  return (
-    <form className="livro-form" onSubmit={aoEnviar}>
-      <input
-        placeholder="Título"
-        value={titulo}
-        onChange={(e) => onTituloChange(e.target.value)}
-      />
+    return (
+        <form className="livro-form" onSubmit={aoEnviar}>
+            <div className="livro-form__cabecalho">
+                <h2>{emEdicao ? "Editar livro" : "Cadastrar novo livro"}</h2>
+                <p>
+                    {emEdicao
+                        ? "Altere as informações do livro selecionado."
+                        : "Preencha os dados para registrar um livro na biblioteca."}
+                </p>
+            </div>
 
-      <input
-        placeholder="Autor"
-        value={autor}
-        onChange={(e) => onAutorChange(e.target.value)}
-      />
+            <div className="livro-form__campos">
+                <div className="livro-form__campo">
+                    <label htmlFor="titulo">Título</label>
+                    <input
+                        id="titulo"
+                        type="text"
+                        value={titulo}
+                        onChange={(event) => onTituloChange(event.target.value)}
+                        placeholder="Ex: Dom Casmurro"
+                    />
+                </div>
 
-      <div className="livro-form__acoes">
-        <button type="submit">
-          {emEdicao ? "Salvar alterações" : "Adicionar"}
-        </button>
+                <div className="livro-form__campo">
+                    <label htmlFor="autor">Autor</label>
+                    <input
+                        id="autor"
+                        type="text"
+                        value={autor}
+                        onChange={(event) => onAutorChange(event.target.value)}
+                        placeholder="Ex: Machado de Assis"
+                    />
+                </div>
+            </div>
 
-        {emEdicao && (
-          <button
-            type="button"
-            className="btn-secundario"
-            onClick={onCancelar}
-          >
-            Cancelar
-          </button>
-        )}
-      </div>
-    </form>
-  );
+            <div className="livro-form__acoes">
+                <button className="btn-form btn-form--principal" type="submit">
+                    {emEdicao ? "Salvar alterações" : "Adicionar livro"}
+                </button>
+
+                {emEdicao && (
+                    <button
+                        className="btn-form btn-form--secundario"
+                        type="button"
+                        onClick={onCancelar}
+                    >
+                        Cancelar
+                    </button>
+                )}
+            </div>
+        </form>
+    );
 }
 
 export default LivroForm;

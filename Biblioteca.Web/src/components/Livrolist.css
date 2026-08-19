@@ -1,14 +1,73 @@
+.livros-section {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    box-sizing: border-box;
+    text-align: left;
+}
+
+.livros-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.livros-header h2 {
+    margin: 0;
+    font-size: 28px;
+    color: var(--text-h);
+}
+
+.livros-header p {
+    margin-top: 6px;
+    color: var(--text);
+    font-size: 15px;
+}
+
+.total-livros {
+    background: var(--accent-bg);
+    border: 1px solid var(--accent-border);
+    color: var(--accent);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
 .livro-list {
     list-style: none;
     padding: 0;
     margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
 }
 
 .livro-list__mensagem {
     text-align: center;
     color: var(--text);
-    padding: 24px 0;
+    padding: 32px 20px;
+    border: 1px dashed var(--border);
+    border-radius: 16px;
+    background: var(--bg);
+}
+
+@media (max-width: 768px) {
+    .livros-section {
+        padding: 18px;
+    }
+
+    .livros-header {
+        flex-direction: column;
+    }
+
+    .livros-header h2 {
+        font-size: 24px;
+    }
 }
