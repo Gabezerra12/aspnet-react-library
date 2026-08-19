@@ -117,7 +117,6 @@ Como é um projeto de estudo, algumas coisas ficaram propositalmente simples e s
 - [ ] Autenticação de usuários
 - [ ] Paginação e busca de livros por título/autor
 - [ ] Testes automatizados (back-end e front-end)
-- [ ] Feedback visual de sucesso/erro mais elaborado no front-end (hoje é apenas uma mensagem de texto)
 
 ## 📖 O que aprendi construindo isso
 
